@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jocs de categories gramaticals</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f6f3ee; color: #2e2a26; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(120deg, #e8735a, #e8a25a);
+    color: #fff; padding: 28px 18px 22px; text-align: center;
+  }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header p { font-size: .95rem; opacity: .95; }
+  main { max-width: 720px; margin: 0 auto; padding: 18px 14px 60px; }
+  .intro { text-align: center; color: #6b6259; font-size: .92rem; margin: 10px 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .card {
+    background: #fff; border: 1px solid #e5ded4; border-radius: 14px;
+    padding: 14px; cursor: pointer; text-align: left; width: 100%;
+    transition: transform .1s, box-shadow .1s; font: inherit; color: inherit;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .card .emoji { font-size: 1.5rem; }
+  .card h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+  .card p { font-size: .83rem; color: #6b6259; line-height: 1.35; }
+  .marato-btn {
+    display: block; width: 100%; margin: 18px 0 6px; padding: 16px;
+    background: #2e2a26; color: #fff; border: none; border-radius: 14px;
+    font-size: 1.05rem; font-weight: 600; cursor: pointer;
+  }
+  .marato-btn small { display: block; font-weight: 400; opacity: .8; margin-top: 4px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .back { background: none; border: 1px solid #d8d0c4; border-radius: 10px; padding: 8px 12px; cursor: pointer; font: inherit; color: #6b6259; }
+  .progress { font-size: .85rem; color: #6b6259; }
+  .timer { font-size: .9rem; font-weight: 700; color: #e8735a; }
+  .qbox { background: #fff; border: 1px solid #e5ded4; border-radius: 14px; padding: 20px 16px; }
+  .qbox h2 { font-size: 1.15rem; margin-bottom: 16px; line-height: 1.4; }
+  .opt {
+    display: block; width: 100%; margin: 8px 0; padding: 13px 14px;
+    background: #faf8f5; border: 2px solid #e5ded4; border-radius: 12px;
+    font: inherit; font-size: 1rem; text-align: left; cursor: pointer; color: inherit;
+  }
+  .opt:hover { border-color: #c9beb0; }
+  .opt.correct { background: #e6f6ec; border-color: #34a853; color: #1e7a3c; font-weight: 600; }
+  .opt.wrong { background: #fdecea; border-color: #e8735a; color: #b3402a; }
+  .opt:disabled { cursor: default; }
+  .explain {
+    margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: #eef4fb; border-left: 4px solid #4a86c8;
+    font-size: .92rem; line-height: 1.45; display: none;
+  }
+  .explain.show { display: block; }
+  .next-btn {
+    margin-top: 14px; padding: 12px 22px; background: #2e2a26; color: #fff;
+    border: none; border-radius: 10px; font: inherit; font-weight: 600;
+    cursor: pointer; display: none;
+  }
+  .next-btn.show { display: inline-block; }
+  .result { text-align: center; padding: 30px 10px; }
+  .result .big { font-size: 3rem; }
+  .result h2 { margin: 10px 0 6px; }
+  .result p { color: #6b6259; margin-bottom: 18px; }
+  footer { text-align: center; color: #a89e92; font-size: .78rem; padding: 20px 10px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aprèn les 9 categories gramaticals jugant</h1>
+  <p>Substantiu · Determinant · Adjectiu · Pronom · Verb · Adverbi · Preposició · Conjunció · Interjecció</p>
+</header>
+<main id="app"></main>
+<footer>Fet per practicar català de 2n d'ESO. Funciona sense connexió.</footer>
+
+<script>
+var CATEGORIES = [
+  { id: "substantiu", emoji: "\u{1F3F7}\uFE0F", name: "Substantiu",
+    teoria: "Anomena persones, animals, coses, llocs o idees: gos, taula, Barcelona, alegria." },
+  { id: "determinant", emoji: "\u{1F449}", name: "Determinant",
+    teoria: "Acompanya el substantiu i el presenta: articles (el, la, un), possessius (meu, teu), demostratius (aquest, aquell), indefinits (algun, cap), numerals (dos, tres) i interrogatius (quin, quant)." },
+  { id: "adjectiu", emoji: "\u{1F3A8}", name: "Adjectiu",
+    teoria: "Diu com és el substantiu, la qualitat que té. Concorda en gènere i nombre: un cotxe vermell, una casa vermella." },
+  { id: "pronom", emoji: "\u{1F504}", name: "Pronom",
+    teoria: "Substitueix el substantiu per no repetir-lo: jo, tu, ell, això, qui, res, ningú..." },
+  { id: "verb", emoji: "\u26A1", name: "Verb",
+    teoria: "Expressa accions, estats o processos: córrer, ser, menjar. Es conjuga: canvia segons qui fa l'acció i quan la fa (present, passat, futur)." },
+  { id: "adverbi", emoji: "\u{1F9ED}", name: "Adverbi",
+    teoria: "Modifica un verb, un adjectiu o un altre adverbi: diu com, quan, on o quant. És invariable: mai no canvia de gènere ni de nombre." },
+  { id: "preposicio", emoji: "\u{1F517}", name: "Preposició",
+    teoria: "Enllaça unes paraules amb altres i introdueix un terme: a, de, per, amb, en, sobre, sota, fins, des de..." },
+  { id: "conjuncio", emoji: "\u{1F91D}", name: "Conjunció",
+    teoria: "Uneix paraules o frases senceres: i, o, però, que, si, perquè, encara que..." },
+  { id: "interjeccio", emoji: "\u2757", name: "Interjecció",
+    teoria: "Expressa una emoció o una reacció sobtada: sorpresa, dolor, alegria... Sol anar entre signes d'exclamació: «Uau!», «Ai!»." }
+];
+
+var QUESTIONS = [
+  // Substantiu
+  { cat: "substantiu", q: "Quina d'aquestes paraules és un substantiu?",
+    opts: ["taula", "ràpidament", "però", "uau"], ans: 0,
+    exp: "«Taula» anomena una cosa. Les altres són un adverbi, una conjunció i una interjecció." },
+  { cat: "substantiu", q: "De quina categoria és la paraula «Barcelona»?",
+    opts: ["substantiu", "adjectiu", "verb", "adverbi"], ans: 0,
+    exp: "«Barcelona» anomena un lloc, per tant és un substantiu (propi)." },
+  { cat: "substantiu", q: "Quina d'aquestes paraules és un substantiu?",
+    opts: ["córrer", "gos", "i", "molt"], ans: 1,
+    exp: "«Gos» anomena un animal. «Córrer» és un verb, «i» una conjunció i «molt» un adverbi." },
+  // Determinant
+  { cat: "determinant", q: "Quina d'aquestes paraules és un determinant?",
+    opts: ["casa", "la", "blau", "canta"], ans: 1,
+    exp: "«La» és un article, un tipus de determinant que acompanya el substantiu." },
+  { cat: "determinant", q: "A «El meu gos juga», de quina categoria és «meu»?",
+    opts: ["pronom", "adjectiu", "determinant", "adverbi"], ans: 2,
+    exp: "«Meu» és un determinant possessiu: acompanya el substantiu «gos»." },
+  { cat: "determinant", q: "Quina paraula és un determinant demostratiu?",
+    opts: ["aquest", "ell", "canta", "molt"], ans: 0,
+    exp: "«Aquest» és un determinant demostratiu: assenyala i acompanya un substantiu (aquest llibre)." },
+  // Adjectiu
+  { cat: "adjectiu", q: "Quina d'aquestes paraules és un adjectiu?",
+    opts: ["cotxe", "amb", "vermell", "corre"], ans: 2,
+    exp: "«Vermell» diu com és el substantiu: un cotxe vermell." },
+  { cat: "adjectiu", q: "A «Una casa gran», de quina categoria és «gran»?",
+    opts: ["substantiu", "adjectiu", "determinant", "verb"], ans: 1,
+    exp: "«Gran» expressa una qualitat de «casa» i hi concorda: és un adjectiu." },
+  { cat: "adjectiu", q: "Quina d'aquestes paraules és un adjectiu?",
+    opts: ["alta", "taula", "de", "ai"], ans: 0,
+    exp: "«Alta» diu com és algú o alguna cosa: una noia alta. Concorda en gènere i nombre." },
+  // Pronom
+  { cat: "pronom", q: "Quina d'aquestes paraules és un pronom?",
+    opts: ["gos", "ell", "verd", "amb"], ans: 1,
+    exp: "«Ell» és un pronom personal: substitueix el nom d'una persona." },
+  { cat: "pronom", q: "A «Això és meu», de quina categoria és «això»?",
+    opts: ["adjectiu", "substantiu", "pronom", "conjunció"], ans: 2,
+    exp: "«Això» és un pronom demostratiu: va sol i substitueix el substantiu." },
+  { cat: "pronom", q: "Quina paraula pot substituir un substantiu?",
+    opts: ["porta", "bonica", "ningú", "si"], ans: 2,
+    exp: "«Ningú» és un pronom indefinit: «Ningú ha vingut» substitueix el nom." },
+  // Verb
+  { cat: "verb", q: "Quina d'aquestes paraules és un verb?",
+    opts: ["taula", "menjar", "blau", "de"], ans: 1,
+    exp: "«Menjar» expressa una acció. Els verbs es conjuguen: menjo, menjava, menjaré." },
+  { cat: "verb", q: "A «La Maria corre», de quina categoria és «corre»?",
+    opts: ["adverbi", "substantiu", "adjectiu", "verb"], ans: 3,
+    exp: "«Corre» és el verb: diu què fa la Maria, en present." },
+  { cat: "verb", q: "Quina d'aquestes paraules és un verb?",
+    opts: ["és", "gos", "mai", "oh"], ans: 0,
+    exp: "«És» és el verb ser en present: expressa un estat." },
+  // Adverbi
+  { cat: "adverbi", q: "Quina d'aquestes paraules és un adverbi?",
+    opts: ["gos", "ràpidament", "verd", "i"], ans: 1,
+    exp: "«Ràpidament» diu com es fa l'acció: corre ràpidament. Mai no canvia." },
+  { cat: "adverbi", q: "A «Vinc demà», de quina categoria és «demà»?",
+    opts: ["substantiu", "verb", "adverbi", "preposició"], ans: 2,
+    exp: "«Demà» diu quan passa l'acció: és un adverbi de temps." },
+  { cat: "adverbi", q: "Quina d'aquestes paraules és un adverbi?",
+    opts: ["taula", "canta", "amb", "molt"], ans: 3,
+    exp: "«Molt» diu quant: «m'agrada molt». És invariable." },
+  // Preposició
+  { cat: "preposicio", q: "Quina d'aquestes paraules és una preposició?",
+    opts: ["amb", "gos", "corre", "uau"], ans: 0,
+    exp: "«Amb» enllaça paraules: vaig amb la Carla." },
+  { cat: "preposicio", q: "A «Vaig a Barcelona», de quina categoria és «a»?",
+    opts: ["conjunció", "preposició", "adverbi", "determinant"], ans: 1,
+    exp: "«A» és una preposició: introdueix el terme «Barcelona»." },
+  { cat: "preposicio", q: "Quina d'aquestes paraules és una preposició?",
+    opts: ["casa", "sobre", "blau", "ell"], ans: 1,
+    exp: "«Sobre» és una preposició: el llibre és sobre la taula." },
+  // Conjunció
+  { cat: "conjuncio", q: "Quina d'aquestes paraules és una conjunció?",
+    opts: ["taula", "però", "verd", "corre"], ans: 1,
+    exp: "«Però» uneix frases: vull venir, però no puc." },
+  { cat: "conjuncio", q: "A «Vull pa i aigua», de quina categoria és «i»?",
+    opts: ["preposició", "adverbi", "conjunció", "pronom"], ans: 2,
+    exp: "«I» és una conjunció copulativa: uneix dues paraules." },
+  { cat: "conjuncio", q: "Quina d'aquestes paraules és una conjunció?",
+    opts: ["perquè", "gos", "alt", "molt"], ans: 0,
+    exp: "«Perquè» uneix frases i dona una raó: no hi vaig anar perquè plovia." },
+  // Interjecció
+  { cat: "interjeccio", q: "Quina d'aquestes paraules és una interjecció?",
+    opts: ["taula", "uau", "corre", "amb"], ans: 1,
+    exp: "«Uau!» expressa sorpresa de cop. Les interjeccions solen anar entre exclamacions." },
+  { cat: "interjeccio", q: "A «Ai, quin dolor!», de quina categoria és «ai»?",
+    opts: ["adverbi", "verb", "interjecció", "substantiu"], ans: 2,
+    exp: "«Ai!» expressa dolor de manera sobtada: és una interjecció." },
+  { cat: "interjeccio", q: "Quina d'aquestes expressions és una interjecció?",
+    opts: ["«gos»", "«verd»", "«de»", "«ostres!»"], ans: 3,
+    exp: "«Ostres!» expressa sorpresa o emprenyament: reacció sobtada." }
+];
+
+var app = document.getElementById("app");
+var state = { list: [], idx: 0, score: 0, timer: null, timeLeft: 0, answered: false };
+
+function esc(s) { return s; }
+
+function showHome() {
+  clearInterval(state.timer);
+  var html = '<p class="intro">Toca una categoria per practicar-la, o fes la marató amb preguntes barrejades i temporitzador.</p><div class="grid">';
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    var c = CATEGORIES[i];
+    html += '<button class="card" data-cat="' + c.id + '">' +
+      '<div class="emoji">' + c.emoji + '</div>' +
+      '<h3>' + c.name + '</h3>' +
+      '<p>' + c.teoria + '</p></button>';
+  }
+  html += '</div>';
+  html += '<button class="marato-btn" id="marato">\u23F1 Marató de repàs<small>12 preguntes barrejades · 20 segons per pregunta</small></button>';
+  app.innerHTML = html;
+  var cards = app.querySelectorAll(".card");
+  for (var j = 0; j < cards.length; j++) {
+    cards[j].addEventListener("click", function () { startQuiz(this.getAttribute("data-cat")); });
+  }
+  document.getElementById("marato").addEventListener("click", startMarato);
+}
+
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function startQuiz(catId) {
+  state.list = QUESTIONS.filter(function (q) { return q.cat === catId; });
+  state.idx = 0; state.score = 0; state.timed = false;
+  showQuestion();
+}
+
+function startMarato() {
+  state.list = shuffle(QUESTIONS.slice()).slice(0, 12);
+  state.idx = 0; state.score = 0; state.timed = true;
+  showQuestion();
+}
+
+function showQuestion() {
+  clearInterval(state.timer);
+  state.answered = false;
+  var q = state.list[state.idx];
+  var catName = "";
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    if (CATEGORIES[i].id === q.cat) catName = CATEGORIES[i].name;
+  }
+  var html = '<div class="topbar">' +
+    '<button class="back" id="backBtn">\u2190 Categories</button>' +
+    '<span class="progress">' + catName + ' · Pregunta ' + (state.idx + 1) + ' de ' + state.list.length + '</span>' +
+    (state.timed ? '<span class="timer" id="timer">\u23F1 20</span>' : '<span></span>') +
+    '</div>';
+  html += '<div class="qbox"><h2>' + q.q + '</h2>';
+  for (var k = 0; k < q.opts.length; k++) {
+    html += '<button class="opt" data-k="' + k + '">' + q.opts[k] + '</button>';
+  }
+  html += '<div class="explain" id="explain"></div>';
+  html += '<button class="next-btn" id="nextBtn">Següent \u2192</button></div>';
+  app.innerHTML = html;
+
+  document.getElementById("backBtn").addEventListener("click", showHome);
+  document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+  var opts = app.querySelectorAll(".opt");
+  for (var m = 0; m < opts.length; m++) {
+    opts[m].addEventListener("click", function () { answer(parseInt(this.getAttribute("data-k"), 10)); });
+  }
+
+  if (state.timed) {
+    state.timeLeft = 20;
+    var timerEl = document.getElementById("timer");
+    state.timer = setInterval(function () {
+      state.timeLeft--;
+      if (timerEl) timerEl.textContent = "\u23F1 " + state.timeLeft;
+      if (state.timeLeft <= 0) {
+        clearInterval(state.timer);
+        answer(-1);
+      }
+    }, 1000);
+  }
+}
+
+function answer(k) {
+  if (state.answered) return;
+  state.answered = true;
+  clearInterval(state.timer);
+  var q = state.list[state.idx];
+  var opts = app.querySelectorAll(".opt");
+  for (var i = 0; i < opts.length; i++) {
+    opts[i].disabled = true;
+    if (i === q.ans) opts[i].classList.add("correct");
+    else if (i === k) opts[i].classList.add("wrong");
+  }
+  var ex = document.getElementById("explain");
+  if (k === q.ans) {
+    state.score++;
+    ex.innerHTML = "<strong>Correcte!</strong> " + q.exp;
+  } else if (k === -1) {
+    ex.innerHTML = "<strong>S'ha acabat el temps!</strong> " + q.exp;
+  } else {
+    ex.innerHTML = "<strong>Incorrecte.</strong> " + q.exp;
+  }
+  ex.classList.add("show");
+  var nextBtn = document.getElementById("nextBtn");
+  nextBtn.textContent = (state.idx + 1 < state.list.length) ? "Següent \u2192" : "Veure resultat";
+  nextBtn.classList.add("show");
+}
+
+function nextQuestion() {
+  state.idx++;
+  if (state.idx < state.list.length) showQuestion();
+  else showResult();
+}
+
+function showResult() {
+  clearInterval(state.timer);
+  var total = state.list.length;
+  var pct = state.score / total;
+  var emoji = pct >= 0.9 ? "\u{1F3C6}" : (pct >= 0.6 ? "\u{1F44F}" : "\u{1F4AA}");
+  var msg = pct >= 0.9 ? "Excel·lent! Les dominem totes!" :
+            (pct >= 0.6 ? "Molt bé! Una mica més de pràctica i ho tens." :
+            "Va, torna-hi: repassa les categories i ja veuràs com millora.");
+  var html = '<div class="result"><div class="big">' + emoji + '</div>' +
+    '<h2>' + state.score + ' de ' + total + ' encertades</h2>' +
+    '<p>' + msg + '</p>' +
+    '<button class="marato-btn" id="againBtn">Torna a jugar</button></div>';
+  app.innerHTML = html;
+  document.getElementById("againBtn").addEventListener("click", showHome);
+}
+
+showHome();
+</script>
+</body>
+</html>
