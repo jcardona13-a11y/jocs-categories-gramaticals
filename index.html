@@ -189,6 +189,206 @@ var QUESTIONS = [
   { cat: "interjeccio", q: "Quina d'aquestes expressions és una interjecció?",
     opts: ["«gos»", "«verd»", "«de»", "«ostres!»"], ans: 3,
     exp: "«Ostres!» expressa sorpresa o emprenyament: reacció sobtada." }
+,
+// Substantiu (7 noves)
+  { cat: "substantiu", q: "Quina d'aquestes paraules és un substantiu?",
+    opts: ["cadira", "lentament", "o", "ep"], ans: 0,
+    exp: "«Cadira» anomena una cosa. «Lentament» és un adverbi, «o» una conjunció i «ep» una interjecció." },
+  { cat: "substantiu", q: "A «L'alegria dels infants és gran», de quina categoria és «alegria»?",
+    opts: ["adjectiu", "substantiu", "verb", "adverbi"], ans: 1,
+    exp: "«Alegria» anomena un sentiment, una idea: és un substantiu abstracte." },
+  { cat: "substantiu", q: "Quina paraula és un substantiu propi?",
+    opts: ["riu", "Marta", "alt", "corre"], ans: 1,
+    exp: "«Marta» anomena una persona concreta i s'escriu amb majúscula: és un substantiu propi." },
+  { cat: "substantiu", q: "Quina d'aquestes paraules NO és un substantiu?",
+    opts: ["llum", "gossos", "bonic", "ciutat"], ans: 2,
+    exp: "«Bonic» és un adjectiu: diu com és el substantiu. Les altres anomenen coses." },
+  { cat: "substantiu", q: "A «Els ocells canten», de quina categoria és «ocells»?",
+    opts: ["substantiu", "determinant", "verb", "conjunció"], ans: 0,
+    exp: "«Ocells» anomena uns animals: és un substantiu comú." },
+  { cat: "substantiu", q: "Quina d'aquestes paraules anomena un lloc?",
+    opts: ["escola", "venir", "seu", "sota"], ans: 0,
+    exp: "«Escola» anomena un lloc, per tant és un substantiu." },
+  { cat: "substantiu", q: "Quina d'aquestes paraules és un substantiu?",
+    opts: ["llibre", "de pressa", "però", "ai"], ans: 0,
+    exp: "«Llibre» anomena una cosa. Les altres són una locució adverbial, una conjunció i una interjecció." },
+  // Determinant (7 noves)
+  { cat: "determinant", q: "Quina paraula és un article?",
+    opts: ["el", "gos", "corre", "molt"], ans: 0,
+    exp: "«El» és un article determinat, el determinant més habitual: el gos." },
+  { cat: "determinant", q: "A «Aquesta flor és bonica», de quina categoria és «aquesta»?",
+    opts: ["pronom", "determinant", "adjectiu", "adverbi"], ans: 1,
+    exp: "«Aquesta» acompanya el substantiu «flor»: és un determinant demostratiu." },
+  { cat: "determinant", q: "Quina paraula és un determinant numeral?",
+    opts: ["tres", "cap", "això", "seu"], ans: 0,
+    exp: "«Tres» és un determinant numeral: tres pomes." },
+  { cat: "determinant", q: "Quina d'aquestes paraules és un determinant possessiu?",
+    opts: ["nostre", "aquí", "sou", "hola"], ans: 0,
+    exp: "«Nostre» indica possessió i acompanya el substantiu: el nostre equip." },
+  { cat: "determinant", q: "A «No tinc cap deure», de quina categoria és «cap»?",
+    opts: ["adjectiu", "determinant", "pronom", "conjunció"], ans: 1,
+    exp: "«Cap» és un determinant indefinit que acompanya el substantiu «deure»." },
+  { cat: "determinant", q: "Quina paraula és un determinant interrogatiu?",
+    opts: ["quin", "això", "ell", "dos"], ans: 0,
+    exp: "«Quin» acompanya el substantiu dins d'una pregunta: «Quin llibre vols?»" },
+  { cat: "determinant", q: "A «Un nen juga al pati», de quina categoria és «un»?",
+    opts: ["preposició", "determinant", "conjunció", "adverbi"], ans: 1,
+    exp: "«Un» és un article indeterminat, un tipus de determinant." },
+  // Adjectiu (7 noves)
+  { cat: "adjectiu", q: "Quina paraula és un adjectiu?",
+    opts: ["content", "taula", "i", "de"], ans: 0,
+    exp: "«Content» diu com és algú: estic content. És un adjectiu." },
+  { cat: "adjectiu", q: "A «Un dia assolellat», de quina categoria és «assolellat»?",
+    opts: ["substantiu", "verb", "adjectiu", "determinant"], ans: 2,
+    exp: "«Assolellat» diu com és el dia: expressa una qualitat." },
+  { cat: "adjectiu", q: "Quina d'aquestes paraules NO és un adjectiu?",
+    opts: ["ràpid", "petita", "cadira", "blava"], ans: 2,
+    exp: "«Cadira» és un substantiu: anomena una cosa. Les altres diuen com és algú o alguna cosa." },
+  { cat: "adjectiu", q: "Quin adjectiu concorda amb «unes sabates»?",
+    opts: ["negres", "negre", "negra", "negror"], ans: 0,
+    exp: "«Sabates» és femení plural, i l'adjectiu hi ha de concordar: negres." },
+  { cat: "adjectiu", q: "A «El gos és juganer», de quina categoria és «juganer»?",
+    opts: ["adjectiu", "substantiu", "verb", "adverbi"], ans: 0,
+    exp: "«Juganer» diu com és el gos: és un adjectiu." },
+  { cat: "adjectiu", q: "Quina paraula diu com és el substantiu?",
+    opts: ["ràpidament", "petit", "amb", "oh"], ans: 1,
+    exp: "«Petit» expressa una qualitat: un gos petit. És un adjectiu." },
+  { cat: "adjectiu", q: "A «Tinc una pilota nova», de quina categoria és «nova»?",
+    opts: ["substantiu", "determinant", "adjectiu", "conjunció"], ans: 2,
+    exp: "«Nova» expressa una qualitat de «pilota» i hi concorda en femení singular." },
+  // Pronom (7 noves)
+  { cat: "pronom", q: "Quina paraula és un pronom personal?",
+    opts: ["tu", "taula", "canta", "però"], ans: 0,
+    exp: "«Tu» és un pronom personal: substitueix el nom de la persona que escolta." },
+  { cat: "pronom", q: "A «Qui ha trucat?», de quina categoria és «qui»?",
+    opts: ["adjectiu", "conjunció", "pronom", "adverbi"], ans: 2,
+    exp: "«Qui» és un pronom interrogatiu: pregunta per una persona." },
+  { cat: "pronom", q: "Quina paraula pot substituir «el llibre» a «El llibre és aquí»?",
+    opts: ["aquest", "gran", "amb", "corre"], ans: 0,
+    exp: "«Aquest» va sol, sense substantiu al costat, i el substitueix: pronom demostratiu." },
+  { cat: "pronom", q: "A «Jo ho he fet», de quina categoria és «ho»?",
+    opts: ["pronom", "adverbi", "verb", "determinant"], ans: 0,
+    exp: "«Ho» és un pronom: substitueix allò que s'ha fet." },
+  { cat: "pronom", q: "Quina d'aquestes paraules és un pronom?",
+    opts: ["res", "casa", "verd", "i"], ans: 0,
+    exp: "«Res» és un pronom indefinit: «No ha passat res»." },
+  { cat: "pronom", q: "A «Tothom va aplaudir», de quina categoria és «tothom»?",
+    opts: ["adjectiu", "substantiu", "pronom", "conjunció"], ans: 2,
+    exp: "«Tothom» substitueix el nom de totes les persones: és un pronom indefinit." },
+  { cat: "pronom", q: "A «Elles juguen a bàsquet», de quina categoria és «elles»?",
+    opts: ["determinant", "pronom", "adjectiu", "adverbi"], ans: 1,
+    exp: "«Elles» és un pronom personal i fa de subjecte." },
+  // Verb (7 noves)
+  { cat: "verb", q: "Quina paraula és un verb?",
+    opts: ["ploure", "cadira", "blau", "amb"], ans: 0,
+    exp: "«Ploure» expressa una acció i es conjuga: plou, plovia, plourà." },
+  { cat: "verb", q: "A «Demà anirem al parc», de quina categoria és «anirem»?",
+    opts: ["substantiu", "adjectiu", "verb", "conjunció"], ans: 2,
+    exp: "«Anirem» és el verb anar en futur: diu què farem." },
+  { cat: "verb", q: "Quin d'aquests mots expressa una acció?",
+    opts: ["saltar", "sostre", "ràpid", "o"], ans: 0,
+    exp: "«Saltar» expressa una acció: és un verb. «Sostre» és un substantiu i «ràpid» un adjectiu." },
+  { cat: "verb", q: "A «Ahir vam cantar», de quina categoria és «vam cantar»?",
+    opts: ["adverbi", "substantiu", "verb", "preposició"], ans: 2,
+    exp: "«Vam cantar» és el verb cantar en passat." },
+  { cat: "verb", q: "Quina d'aquestes paraules NO és un verb?",
+    opts: ["dormir", "pensar", "groc", "riure"], ans: 2,
+    exp: "«Groc» és un adjectiu: diu com és una cosa. Les altres expressen accions." },
+  { cat: "verb", q: "A «El sol brilla», quina paraula és el verb?",
+    opts: ["sol", "brilla", "el", "tres"], ans: 1,
+    exp: "«Brilla» diu què fa el sol: és el verb de la frase." },
+  { cat: "verb", q: "Quina d'aquestes formes és del verb «ser»?",
+    opts: ["estic", "eren", "vaig", "fan"], ans: 1,
+    exp: "«Eren» és el verb ser en passat: ells eren amics." },
+  // Adverbi (7 noves)
+  { cat: "adverbi", q: "Quina paraula és un adverbi de lloc?",
+    opts: ["aquí", "quan", "sempre", "bastant"], ans: 0,
+    exp: "«Aquí» diu on passa l'acció: visc aquí. És un adverbi de lloc." },
+  { cat: "adverbi", q: "A «Canta molt bé», de quina categoria és «bé»?",
+    opts: ["adjectiu", "substantiu", "adverbi", "verb"], ans: 2,
+    exp: "«Bé» diu com canta: és un adverbi de manera." },
+  { cat: "adverbi", q: "Quina d'aquestes paraules NO és un adverbi?",
+    opts: ["sempre", "ara", "bona", "massa"], ans: 2,
+    exp: "«Bona» és un adjectiu: canvia segons el substantiu. Els adverbis mai no canvien." },
+  { cat: "adverbi", q: "A «Sempre arriba tard», de quina categoria és «sempre»?",
+    opts: ["adverbi", "adjectiu", "conjunció", "pronom"], ans: 0,
+    exp: "«Sempre» diu quan passa l'acció: és un adverbi de temps." },
+  { cat: "adverbi", q: "Quina paraula diu quan passa l'acció?",
+    opts: ["ahir", "lluny", "gairebé", "millor"], ans: 0,
+    exp: "«Ahir» és un adverbi de temps: ahir va ploure." },
+  { cat: "adverbi", q: "A «Parla baix», de quina categoria és «baix»?",
+    opts: ["adjectiu", "adverbi", "substantiu", "verb"], ans: 1,
+    exp: "«Baix» diu com parla i no varia: aquí fa d'adverbi de manera." },
+  { cat: "adverbi", q: "Quina paraula és un adverbi de quantitat?",
+    opts: ["gaire", "lluny", "aquesta", "cantonada"], ans: 0,
+    exp: "«Gaire» diu quant: «No ha dormit gaire». És un adverbi de quantitat." },
+  // Preposició (7 noves)
+  { cat: "preposicio", q: "Quina paraula és una preposició?",
+    opts: ["per", "taula", "corre", "i"], ans: 0,
+    exp: "«Per» és una preposició: ho faig per tu." },
+  { cat: "preposicio", q: "A «El gat és sota la cadira», de quina categoria és «sota»?",
+    opts: ["adverbi", "conjunció", "preposició", "pronom"], ans: 2,
+    exp: "«Sota» és una preposició que introdueix «la cadira»." },
+  { cat: "preposicio", q: "Quina d'aquestes paraules NO és una preposició?",
+    opts: ["de", "però", "amb", "sense"], ans: 1,
+    exp: "«Però» és una conjunció: uneix frases. Les altres són preposicions." },
+  { cat: "preposicio", q: "A «Ho faig per tu», de quina categoria és «per»?",
+    opts: ["conjunció", "adverbi", "determinant", "preposició"], ans: 3,
+    exp: "«Per» enllaça el verb amb «tu»: és una preposició." },
+  { cat: "preposicio", q: "Quina paraula enllaça «depèn» amb «tu» a la frase «Depèn de tu»?",
+    opts: ["de", "tu", "depèn", "molt"], ans: 0,
+    exp: "«De» és la preposició que uneix el verb amb el terme «tu»." },
+  { cat: "preposicio", q: "Quina d'aquestes paraules és una preposició?",
+    opts: ["contra", "ai", "corrent", "blau"], ans: 0,
+    exp: "«Contra» és una preposició: juga contra el Barça." },
+  { cat: "preposicio", q: "A «Parlo amb en Pol», de quina categoria és «amb»?",
+    opts: ["preposició", "conjunció", "adverbi", "verb"], ans: 0,
+    exp: "«Amb» enllaça el verb amb la persona: és una preposició." },
+  // Conjunció (7 noves)
+  { cat: "conjuncio", q: "Quina paraula és una conjunció?",
+    opts: ["o", "taula", "canta", "molt"], ans: 0,
+    exp: "«O» uneix paraules o frases: vols aigua o suc?" },
+  { cat: "conjuncio", q: "A «Vindré si puc», de quina categoria és «si»?",
+    opts: ["adverbi", "pronom", "conjunció", "preposició"], ans: 2,
+    exp: "«Si» uneix les dues parts de la frase: és una conjunció." },
+  { cat: "conjuncio", q: "Quina d'aquestes paraules NO és una conjunció?",
+    opts: ["que", "ni", "però", "amb"], ans: 3,
+    exp: "«Amb» és una preposició. Les altres uneixen paraules o frases." },
+  { cat: "conjuncio", q: "A «No vull ni pa ni aigua», de quina categoria és «ni»?",
+    opts: ["conjunció", "adverbi", "preposició", "adjectiu"], ans: 0,
+    exp: "«Ni» uneix les dues paraules negant-les: és una conjunció." },
+  { cat: "conjuncio", q: "Quina expressió uneix dues frases?",
+    opts: ["encara que", "gairebé", "dalt", "ep"], ans: 0,
+    exp: "«Encara que» uneix frases: encara que plogui, sortiré." },
+  { cat: "conjuncio", q: "A «Tot i que plou, sortim», de quina categoria és «tot i que»?",
+    opts: ["conjunció", "preposició", "adverbi", "verb"], ans: 0,
+    exp: "«Tot i que» és una locució conjuntiva: uneix les dues frases." },
+  { cat: "conjuncio", q: "Quina d'aquestes paraules és una conjunció?",
+    opts: ["mentre", "llum", "bona", "aquí"], ans: 0,
+    exp: "«Mentre» uneix frases: llegeixo mentre espero el bus." },
+  // Interjecció (7 noves)
+  { cat: "interjeccio", q: "Quina expressió és una interjecció?",
+    opts: ["«uf!»", "«taula»", "«corre»", "«amb»"], ans: 0,
+    exp: "«Uf!» expressa cansament o alleujament de cop: és una interjecció." },
+  { cat: "interjeccio", q: "A «Ep! Ve el professor!», de quina categoria és «ep»?",
+    opts: ["adverbi", "interjecció", "verb", "pronom"], ans: 1,
+    exp: "«Ep!» serveix per avisar de sobte: és una interjecció." },
+  { cat: "interjeccio", q: "Quina interjecció expressa alegria?",
+    opts: ["«visca!»", "«ai!»", "«mira»", "«taula»"], ans: 0,
+    exp: "«Visca!» expressa alegria i entusiasme. «Ai!» expressa dolor." },
+  { cat: "interjeccio", q: "A «Bah, no és res!», de quina categoria és «bah»?",
+    opts: ["conjunció", "adjectiu", "interjecció", "adverbi"], ans: 2,
+    exp: "«Bah!» expressa que alguna cosa no té importància: és una interjecció." },
+  { cat: "interjeccio", q: "Quina d'aquestes paraules NO és una interjecció?",
+    opts: ["«apa!»", "«caram!»", "«gos»", "«eh!»"], ans: 2,
+    exp: "«Gos» és un substantiu: anomena un animal, no expressa cap emoció sobtada." },
+  { cat: "interjeccio", q: "Quina expressió fa servir algú quan s'espanta?",
+    opts: ["«mare meva!»", "«gràcies»", "«sí»", "«aquell»"], ans: 0,
+    exp: "«Mare meva!» expressa esglai o sorpresa de cop: funciona com una interjecció." },
+  { cat: "interjeccio", q: "A «Uix, quina por!», de quina categoria és «uix»?",
+    opts: ["interjecció", "substantiu", "verb", "determinant"], ans: 0,
+    exp: "«Uix!» expressa por o fred de manera sobtada: és una interjecció." }
+
 ];
 
 var app = document.getElementById("app");
@@ -224,14 +424,35 @@ function shuffle(a) {
   return a;
 }
 
+var lastPlayed = {};
+
+function shuffleOpts(q) {
+  var pairs = [];
+  for (var i = 0; i < q.opts.length; i++) pairs.push({ t: q.opts[i], ok: i === q.ans });
+  shuffle(pairs);
+  var opts = [];
+  var ans = 0;
+  for (var j = 0; j < pairs.length; j++) {
+    opts.push(pairs[j].t);
+    if (pairs[j].ok) ans = j;
+  }
+  return { cat: q.cat, q: q.q, opts: opts, ans: ans, exp: q.exp };
+}
+
 function startQuiz(catId) {
-  state.list = QUESTIONS.filter(function (q) { return q.cat === catId; });
+  var pool = QUESTIONS.filter(function (q) { return q.cat === catId; });
+  var prev = lastPlayed[catId] || [];
+  var fresh = pool.filter(function (q) { return prev.indexOf(q) === -1; });
+  var source = fresh.length >= 5 ? fresh : pool;
+  var picked = shuffle(source.slice()).slice(0, 5);
+  lastPlayed[catId] = picked;
+  state.list = picked.map(function (q) { return shuffleOpts(q); });
   state.idx = 0; state.score = 0; state.timed = false;
   showQuestion();
 }
 
 function startMarato() {
-  state.list = shuffle(QUESTIONS.slice()).slice(0, 12);
+  state.list = shuffle(QUESTIONS.slice()).slice(0, 12).map(function (q) { return shuffleOpts(q); });
   state.idx = 0; state.score = 0; state.timed = true;
   showQuestion();
 }
